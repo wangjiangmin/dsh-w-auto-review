@@ -1,0 +1,27 @@
+# Install layout is REQUIRED to stay hoisted.
+#
+# This plugin is installed into a DSH profile either by the plugin manager
+# (`file:` copy) or by hand (`link:`). pnpm's importPackage walks this
+# directory and rebuilds every node_modules entry inside the profile. An
+# isolated layout expresses each dependency as a symlink/junction, and
+# recreating those links on Windows without symlink privilege fails with
+# `EPERM: operation not permitted, symlink ...`. The hoisted layout only
+# contains real directories and hard links, which copy fine.
+#
+# pnpm >= 10 reads these settings from this file, not .npmrc:
+#   nodeLinker: hoisted   -> npm-style flat node_modules (no links)
+packages:
+  - .
+
+nodeLinker: hoisted
+
+# esbuild 的 postinstall（node install.js）只是**验证**平台二进制可启动并落位
+# `node_modules/.bin/esbuild` shim；平台包 @esbuild/<os>-<arch> 由普通依赖解析安装，
+# 与脚本无关。DSH 的 workspace-write 沙箱禁止 node 派生子进程，脚本在沙箱内必然
+# `spawn EPERM` 并把 pnpm install 打成退出码 1（包其实已装好）。因此这里**不放行**
+# 构建脚本：安装结果干净无 ERR_PNPM_IGNORED_BUILDS，构建走 node scripts/build.mjs，
+# 它直接调用 @esbuild/<os>-<arch> 的平台二进制，不依赖那个 shim。
+# 普通终端（非沙箱）里要恢复 shim：pnpm approve-builds 选 esbuild，并把下一行删掉。
+# strictDepBuilds 是 pnpm 11 的「有构建脚本被忽略就退出码 1」闸门；这里关掉它，让
+# 沙箱内的 pnpm install 正常结束（esbuild 的平台二进制由依赖解析安装，构建不受影响）。
+strictDepBuilds: false

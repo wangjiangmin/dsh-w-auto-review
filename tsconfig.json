@@ -1,0 +1,29 @@
+{
+  // dsh-w-auto-review 宿主半编译配置（基线 §3 / ADR-001、ADR-004）。
+  // - NodeNext + 源码 import 一律 .js 后缀：产物是纯 ESM 多文件，与 cordis 的加载
+  //   方式、DSH HMR 的「按模块文件路径换盘上代码」粒度一致。
+  // - strict: false 是 ADR-004 的渐进迁移决策：4.6 万行运行了 40+ 版本的 JS 直译，
+  //   一次性 strict 会逼出大量无依据的 ! 断言。公共 API 的显式类型由代码规范约束。
+  // - target ES2022（Node ≥22 全量支持）；lib 放开到 ES2023 供页面/工具代码取用，
+  //   DOM 供 client 与 webpanel/page 的浏览器半（那一半实际由 esbuild 打包）。
+  // - sourceMap: false：发布包不带 map（RISK-002 代价项）；调试用内联时再临时开。
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "sourceMap": false,
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": false,
+    "useUnknownInCatchVariables": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "test"]
+}

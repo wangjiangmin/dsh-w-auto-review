@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>审查面板 · dsh-wjm-auto-review</title>
+<link rel="stylesheet" href="./page.css">
+<script type="module" src="./page.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-title">
+    <h1><span class="module-tag" title="模块 M1：顶栏">M1</span>审查面板</h1>
+    <p class="topbar-sub">只读查看：审计记录、判定来源与关联信息</p>
+  </div>
+  <div class="topbar-controls">
+    <label class="field field-inline" for="date-select">
+      <span class="field-label">日期</span>
+      <select id="date-select" class="select"></select>
+    </label>
+    <label class="field field-inline field-check" for="follow-latest">
+      <input id="follow-latest" class="checkbox" type="checkbox" checked>
+      <span class="field-label">跟随最新</span>
+    </label>
+    <div class="topbar-actions">
+      <button id="export-json" class="button" type="button">导出 JSON</button>
+      <button id="export-csv" class="button" type="button">导出 CSV</button>
+    </div>
+    <output id="token-status" class="token-status" aria-live="polite">本地回环 · 无需令牌</output>
+  </div>
+</header>
+
+<div id="page-banner" class="banner" role="alert" hidden></div>
+
+<main class="layout">
+  <aside class="sidebar" aria-label="筛选与统计明细">
+    <section class="panel" aria-labelledby="filter-title">
+      <h2 id="filter-title" class="panel-title"><span class="module-tag" title="模块 M2：筛选">M2</span>筛选</h2>
+      <div class="field">
+        <label class="field-label" for="filter-session">会话</label>
+        <select id="filter-session" class="select"></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="filter-decision">判定</label>
+        <select id="filter-decision" class="select">
+          <option value="">全部判定</option>
+          <option value="allow">放行</option>
+          <option value="deny">拒绝</option>
+          <option value="ask">询问</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="filter-tool">工具</label>
+        <select id="filter-tool" class="select"></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="filter-q">关键词</label>
+        <input id="filter-q" class="input" type="search" autocomplete="off" placeholder="工具 / 理由 / 参数摘要">
+      </div>
+      <button id="filter-reset" class="button button-block" type="button">清空筛选</button>
+    </section>
+
+    <section class="panel" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title" class="panel-title"><span class="module-tag" title="模块 M3：统计明细">M3</span>统计明细</h2>
+      <div id="stats-breakdown" class="stats-breakdown"></div>
+    </section>
+  </aside>
+
+  <section class="content" aria-label="审计记录列表">
+    <div class="module-caption"><span class="module-tag" title="模块 M4：当日统计">M4</span>当日统计</div>
+    <div id="stats-cards" class="stats-cards" aria-label="当日统计"></div>
+    <div class="list-head">
+      <p id="list-status" class="list-status" aria-live="polite"></p>
+      <div class="list-head-tools">
+        <label class="list-check" for="toggle-tool-calls" title="勾选后把插件工具（wjm_delete / wjm_service / wjm_request_dir）的调用日志按时间并入列表">
+          <input id="toggle-tool-calls" type="checkbox">
+          <span>显示工具调用</span>
+        </label>
+        <p class="list-hint"><span class="module-tag" title="模块 M5：审计记录列表">M5</span>按「拒绝 / 询问 / 异常来源」置顶，其后按时间倒序</p>
+      </div>
+    </div>
+    <div id="list-viewport" class="list-viewport" role="list" aria-label="审计记录" tabindex="0">
+      <div id="list-spacer" class="list-spacer">
+        <div id="list-rows" class="list-rows"></div>
+      </div>
+    </div>
+    <p id="list-footer" class="list-footer" aria-live="polite"></p>
+  </section>
+
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div class="drawer-title-line">
+        <span class="module-tag" title="模块 M6：详情抽屉">M6</span>
+        <h2 id="drawer-title" class="drawer-title">详情</h2>
+      </div>
+      <button id="drawer-close" class="button button-ghost" type="button" aria-label="关闭详情">关闭</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<p class="foot-note"><span class="module-tag" title="模块 M7：页面说明">M7</span>本页面只读；数据来自本机 DSH 审计日志，不写入任何浏览器存储。</p>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auto Review",
+    "description": "Reviews side-effecting tool calls before they run: rule layer, optional tree-sitter structural checks, then a review model decides allow, deny, or ask. Read-only and in-workspace operations pass straight through without spending a model call. Unsupervised mode converts ask into rewrite, script, or hold so a session keeps working. Configured and toggled from Settings → Plugins; the /auto-review command reports status and recent audit entries."
+  }
+}

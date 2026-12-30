@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+*.tmp
+tmp/
+# 验收/调试临时目录（不入库）
+.run/
+# 审计报告大文件（仅本地保留）
+docs/reports/*.json
+.DS_Store
+Thumbs.db

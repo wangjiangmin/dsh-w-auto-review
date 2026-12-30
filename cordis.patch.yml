@@ -1,0 +1,24 @@
+# dsh-w-auto-review bundle patch.
+#
+# A bundle contributes its rows through `- insert:`; the profile's own
+# cordis.patch.yml can then override them by id (that is how the enabled /
+# language switches below are tuned per profile).
+#
+# v1.0.0 行 id 由旧包的 `wjm-auto-review` 改为 `w-auto-review`（与 src/index.ts
+# 的 `export const name` 同值）。profile 里若还留着按旧 id 写的覆盖块，对本包
+# 不生效——迁移步骤与回滚见 docs/guide/install.md、docs/reference/migration-v1.md。
+- insert:
+    - id: w-auto-review
+      name: dsh-w-auto-review
+      config:
+        enabled: true
+        language: zh
+        # AST L1 直接生效（0.5.0 转正，v1.0.0 沿用旧默认值，行为不变）。
+        # 依据：离线回放 1927 行审计 / 1156 条 shell 调用，AST 误放行 0 例、
+        # 偏严 0 例；AST 放行 45.1%（只读、无重定向、无动态展开），其余 54.9%
+        # 仍带灰区摘要送 AI 审查。回退：把 shadow 改回 true 后重挂载。
+        # mode=gate：只读由 AST 证据短路放行，deny 级直接打回、review 级只作
+        # 信号送 AI；shadow:false 仅为旧宿主保留的兼容写法。
+        ast:
+          mode: gate
+          shadow: false

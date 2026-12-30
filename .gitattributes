@@ -1,0 +1,35 @@
+# 统一换行符：仓库内一律 LF，检出到工作区时按平台规则
+# 背景：旧仓库曾因本机 core.autocrlf=true 把 CRLF/LF 差异当成整文件重写
+#       （lib/rules.js 一次 1291 行全红）。新仓库从第一行起就固定 LF。
+
+* text=auto eol=lf
+
+# 明确按文本处理的源码与文档
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.cjs   text eol=lf
+*.ts    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.md    text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.svg   text eol=lf
+
+# 锁文件与清单
+pnpm-lock.yaml text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+
+# 二进制文件：禁止任何换行符转换与文本 diff
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.wasm  binary
+*.bundle binary
+*.zip   binary
+*.gz    binary
